@@ -1,0 +1,91 @@
+table fact_wind_power
+	lineageTag: fc5a65bd-5636-4fac-9749-45cd7f9247c6
+	sourceLineageTag: [dbo].[fact_wind_power]
+
+	column production_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c1137069-678e-4a90-9e77-34207440b983
+		sourceLineageTag: production_id
+		summarizeBy: sum
+		sourceColumn: production_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_id
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4de30cc0-2ea4-4d94-80aa-82cc09aba588
+		sourceLineageTag: date_id
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_id
+		dataType: string
+		lineageTag: be92dbaf-d5d5-463c-a2a0-83786bba8cab
+		sourceLineageTag: time_id
+		summarizeBy: none
+		sourceColumn: time_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column turbine_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c7706d51-b7b7-4022-a48b-8468b4e7d2cf
+		sourceLineageTag: turbine_id
+		summarizeBy: none
+		sourceColumn: turbine_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c6460e1-4b9d-4f4e-8e12-069619af7da2
+		sourceLineageTag: status_id
+		summarizeBy: none
+		sourceColumn: status_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column wind_direction
+		dataType: string
+		lineageTag: d6fc60c3-f318-4d13-b3c2-3bd6ed787ff3
+		sourceLineageTag: wind_direction
+		summarizeBy: none
+		sourceColumn: wind_direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column wind_speed
+		dataType: double
+		lineageTag: 5b43a80a-258e-4ade-8082-782da3cdfe9c
+		sourceLineageTag: wind_speed
+		summarizeBy: sum
+		sourceColumn: wind_speed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column energy_produced
+		dataType: double
+		lineageTag: 6b22cdb4-d408-4e48-b822-6e4bafdc815e
+		sourceLineageTag: energy_produced
+		summarizeBy: sum
+		sourceColumn: energy_produced
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_wind_power = entity
+		mode: directLake
+		source
+			entityName: fact_wind_power
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Wind_Power_Gold'
+

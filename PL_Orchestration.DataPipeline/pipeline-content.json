@@ -1,0 +1,152 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "4ed94156-1a8b-90c1-4c66-a99a970b6adb",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Get_Daily_Data",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "be3e03da-e60b-b508-4e89-1cdb0e0f4dbd",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Bronze_To_Silver_Transformations",
+        "dependsOn": [
+          {
+            "activity": "NB_Get_Daily_Data",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "04d34bd7-54b5-aa51-4d99-a10bad4d89af",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Silver_To_Gold_Transformations",
+        "dependsOn": [
+          {
+            "activity": "NB_Bronze_To_Silver_Transformations",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "PBISemanticModelRefresh",
+        "typeProperties": {
+          "method": "post",
+          "groupId": "ddf0f67c-dda4-48df-8e5c-ee516c1a2026",
+          "datasetId": "bdf1bfaf-2002-4b17-b1b9-b95b884e75f2",
+          "commitMode": "Transactional",
+          "waitOnCompletion": true,
+          "operationType": "SemanticModelRefresh"
+        },
+        "externalReferences": {
+          "connection": "359a73cd-e2da-407c-8270-e53a6d484c71"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "SM_Wind_Turbine_Power",
+        "dependsOn": [
+          {
+            "activity": "NB_Silver_To_Gold_Transformations",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "MicrosoftTeams",
+        "typeProperties": {
+          "content": "<p>Your pipeline use issues check please</p>",
+          "chatId": "19:ec50c9ad6a8a417d832c9d2508df480f@thread.v2",
+          "operationType": "SendMessageInGroupChat"
+        },
+        "externalReferences": {
+          "connection": "725fd6d0-6c83-4ba2-9374-7c75eb877d05"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "MicrosoftTeamsAlert",
+        "dependsOn": [
+          {
+            "activity": "NB_Get_Daily_Data",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Office365Email",
+        "typeProperties": {
+          "body": "<p>Verifies ton pipeline s'il te plait !</p>",
+          "to": "kwada.amala@aivancity.education",
+          "subject": "Pipeline failed alert"
+        },
+        "externalReferences": {
+          "connection": "b16ac323-8bac-4ac8-88a8-538eb45e6993"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Office365EmailAlert",
+        "dependsOn": [
+          {
+            "activity": "NB_Get_Daily_Data",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+relationship 57d27926-c675-82db-c3ab-96241d61f3f9
+	fromColumn: fact_wind_power.turbine_id
+	toColumn: dim_turbine.turbine_id
+
+relationship abf4d4c2-5546-10d1-957b-0ce85952a55a
+	fromColumn: fact_wind_power.status_id
+	toColumn: dim_operational_status.status_id
+
+relationship 2c32d204-e270-dc85-e5a4-f0edb0d9947c
+	fromColumn: fact_wind_power.date_id
+	toColumn: dim_date.date_id
+
+relationship 734ca601-cd46-046e-0883-f7c67f275449
+	fromColumn: fact_wind_power.time_id
+	toColumn: dim_time.time_id
+

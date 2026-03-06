@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "LH_Wind_Power_Bronze"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "095e2c5d-52c5-b175-4cb2-28fe5472cb11"
+  }
+}

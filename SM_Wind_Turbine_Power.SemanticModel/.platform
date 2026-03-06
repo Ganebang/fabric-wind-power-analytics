@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SM_Wind_Turbine_Power"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "884e75f2-b95b-b1b9-4b17-2002bdf1bfaf"
+  }
+}

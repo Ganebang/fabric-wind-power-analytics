@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_Silver_To_Gold_Transformation_Python"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "04d34bd7-54b5-aa51-4d99-a10bad4d89af"
+  }
+}
